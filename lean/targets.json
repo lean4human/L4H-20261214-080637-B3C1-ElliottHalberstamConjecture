@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "64018f15cd4c64a819f0304eebb74530ac722c5842b234c3e5670c64db579601",
+      "target_digest": "4741a5f0477f42c41844de9c73db05c83ab281692aedb608e32ccf0f92cbf06f",
       "source": {
-        "revision": "902f79c7c11796ed8213c2e7241b5c3dadb4c9f3",
+        "revision": "1f7180643f219ca5e8cba140a5951eb5e149fbda",
         "path": "README.md",
-        "sha256": "afbd1a3f4aea190bc1625725c044438af8d14fffe974888588f30c6ed76c5740",
+        "sha256": "e30ce4932bb406272aa37eb659c0b7988cc77346be3fdfbdd43ba5945a74c05f",
         "authors": [
           "Peter D. T. A. Elliott",
           "Heini Halberstam"
