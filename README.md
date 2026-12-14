@@ -32,7 +32,7 @@ Location: Modern prime-counting conjecture in Maynard, arXiv:2006.08250v1, secti
 
 Elliott and Halberstam are credited for the historical conjecture, and Maynard states the prime-counting formulation registered here. The Bombieri–Vinogradov theorem supplies the unconditional range below one half. Friedlander and Granville establish an obstruction at a larger modulus range near the linear endpoint. Kandhil, Languasco and Moree obtain the full range of fixed exponents below one for the von Mangoldt formulation under the generalized Riemann hypothesis and their pair-correlation conjecture.
 
-Previous manuscript commit: `9105336b980ae7bcf8031236e70105c3ebe34292`
+Previous manuscript commit: `902f79c7c11796ed8213c2e7241b5c3dadb4c9f3`
 
 ## 中文题名
 

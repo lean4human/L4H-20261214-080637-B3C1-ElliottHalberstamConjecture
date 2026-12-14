@@ -7,7 +7,7 @@ def wishpool_target_prop : Prop := (
     (Finset.Icc 1 (Nat.floor (Real.rpow (x : ℝ) θ))).sum
       (fun q =>
         iSup (fun a : (ZMod q)ˣ =>
-          abs (((primes.filter (fun p => (p : ZMod q) = (a : ZMod q))).card : ℝ) -
+          abs (((primes.filter (fun p : ℕ => (p : ZMod q) = (a : ZMod q))).card : ℝ) -
             (primes.card : ℝ) / (Nat.totient q : ℝ)))) ≤
       C * (x : ℝ) / Real.rpow (Real.log (x : ℝ)) A
 )
