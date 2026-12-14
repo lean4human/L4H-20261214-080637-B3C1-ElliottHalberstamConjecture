@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $x>2$, a positive integer $q$ and a reduced residue class $a$ modulo $q$, let $\\pi(x;q,a)$ count the primes $p$ with $p\\le x$ and $p\\equiv a\\pmod q$. Let $\\pi(x)$ count all primes up to $x$, and let $\\varphi$ be Euler’s totient function.",
+      "id": "prime-counting",
+      "lean_fragment": "    let primes := Nat.primesLE x\n    (Finset.Icc 1 (Nat.floor (Real.rpow (x : ℝ) θ))).sum\n      (fun q =>\n        iSup (fun a : (ZMod q)ˣ =>\n          abs (((primes.filter (fun p : ℕ => (p : ZMod q) = (a : ZMod q))).card : ℝ) -\n            (primes.card : ℝ) / (Nat.totient q : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E(x;q)=\\max_{\\substack{a\\in\\mathbb{Z}/q\\mathbb{Z}\\\\ \\gcd(a,q)=1}}\n\\left|\\pi(x;q,a)-\\frac{\\pi(x)}{\\varphi(q)}\\right|.",
+      "id": "absolute-error-and-residue-maximum",
+      "lean_fragment": "        iSup (fun a : (ZMod q)ˣ =>\n          abs (((primes.filter (fun p : ℕ => (p : ZMod q) = (a : ZMod q))).card : ℝ) -\n            (primes.card : ℝ) / (Nat.totient q : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real $\\theta<1$ and every real $A>0$ there is a constant $C=C(\\theta,A)>0$ such that for every integer $x>2$,",
+      "id": "quantifier-order",
+      "lean_fragment": "∀ θ : ℝ, θ < 1 → ∀ A : ℝ, 0 < A →\n  ∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "模数遍历满足 $1\\le q\\le\\lfloor x^\\theta\\rfloor$ 的全部整数。每个模数分别在其既约剩余类中取最大值，$q=1$ 时取唯一的剩余类。",
+      "id": "modulus-sum",
+      "lean_fragment": "    (Finset.Icc 1 (Nat.floor (Real.rpow (x : ℝ) θ))).sum\n      (fun q =>\n        iSup (fun a : (ZMod q)ˣ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{1\\le q\\le \\lfloor x^\\theta\\rfloor} E(x;q)\n\\le \\frac{Cx}{(\\log x)^A}.",
+      "id": "complete-bound",
+      "lean_fragment": "            (primes.card : ℝ) / (Nat.totient q : ℝ)))) ≤\n      C * (x : ℝ) / Real.rpow (Real.log (x : ℝ)) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "先固定指数 $\\theta<1$ 和 $A>0$，再选取 $C$。模数遍历满足 $1\\le q\\le\\lfloor x^\\theta\\rfloor$ 的全部整数。每个模数分别在其既约剩余类中取最大值，$q=1$ 时取唯一的剩余类。对数是自然对数。",
+      "id": "chinese-boundary-and-parameters",
+      "lean_fragment": "∀ θ : ℝ, θ < 1 → ∀ A : ℝ, 0 < A →\n  ∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 < x →\n    let primes := Nat.primesLE x\n    (Finset.Icc 1 (Nat.floor (Real.rpow (x : ℝ) θ))).sum\n      (fun q =>\n        iSup (fun a : (ZMod q)ˣ =>\n          abs (((primes.filter (fun p : ℕ => (p : ZMod q) = (a : ZMod q))).card : ℝ) -\n            (primes.card : ℝ) / (Nat.totient q : ℝ)))) ≤\n      C * (x : ℝ) / Real.rpow (Real.log (x : ℝ)) A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f7180643f219ca5e8cba140a5951eb5e149fbda",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the modern prime-counting question as one Lean proposition. The target specifies the order of the quantifiers, takes the maximum separately for each modulus and includes every positive modulus through the prescribed cutoff. A verified proof or disproof can settle that claim.",
+      "credit": "Peter D. T. A. Elliott and Heini Halberstam originated the conjecture, and James Maynard states the modern prime-counting formulation used here. Bombieri and Vinogradov supply the unconditional range below one half. John Friedlander and Andrew Granville established the obstruction near the linear endpoint. Neelam Kandhil, Alessandro Languasco and Pieter Moree obtained a weighted estimate under the generalized Riemann hypothesis and their pair-correlation conjecture.",
+      "motivation": "The conjecture asks how far average equidistribution of primes extends when each modulus may contribute the error from its worst reduced residue class. The estimate would allow every fixed exponent below one and every prescribed logarithmic saving.",
+      "statement": "For an integer $x>2$, a positive integer $q$ and a reduced residue class $a$ modulo $q$, let $\\pi(x;q,a)$ count the primes $p$ with $p\\le x$ and $p\\equiv a\\pmod q$. Let $\\pi(x)$ count all primes up to $x$, and let $\\varphi$ be Euler’s totient function. Define\n\n$$\nE(x;q)=\\max_{\\substack{a\\in\\mathbb{Z}/q\\mathbb{Z}\\\\ \\gcd(a,q)=1}}\n\\left|\\pi(x;q,a)-\\frac{\\pi(x)}{\\varphi(q)}\\right|.\n$$\n\nIs it true that for every real $\\theta<1$ and every real $A>0$ there is a constant $C=C(\\theta,A)>0$ such that for every integer $x>2$,\n\n$$\n\\sum_{1\\le q\\le \\lfloor x^\\theta\\rfloor} E(x;q)\n\\le \\frac{Cx}{(\\log x)^A}.\n$$",
+      "title": "Elliott–Halberstam conjecture"
+    },
+    "zh": {
+      "contribution": "本条目把现代素数计数问题写为一个 Lean 命题，固定量词顺序，逐个模数取最大误差，并纳入截断以内的全部正模数。通过内核核验的原命题或其否定可判定这项猜想。",
+      "credit": "历史猜想归功于 Peter D. T. A. Elliott 与 Heini Halberstam。James Maynard 写出了本题采用的现代素数计数表述。Bombieri 与 Vinogradov 的定理涵盖固定指数低于二分之一的范围。John Friedlander 与 Andrew Granville 给出了近线性范围的障碍。Neelam Kandhil、Alessandro Languasco 与 Pieter Moree 在广义黎曼假设和其成对相关猜想下得到带权估计。",
+      "motivation": "当每个模数都取误差最大的既约剩余类时，猜想追问素数的平均等分布能覆盖多大的模数范围。若估计成立，模数上界可取任意固定且小于一的幂，并达到任意指定的对数节省。",
+      "statement": "对整数 $x>2$、正整数 $q$ 和模 $q$ 的既约剩余类 $a$，记 $\\pi(x;q,a)$ 为满足 $p\\le x$ 且 $p\\equiv a\\pmod q$ 的素数 $p$ 的个数。记 $\\pi(x)$ 为不超过 $x$ 的全部素数的个数，$\\varphi$ 为欧拉函数。定义\n\n$$\nE(x;q)=\\max_{\\substack{a\\in\\mathbb{Z}/q\\mathbb{Z}\\\\ \\gcd(a,q)=1}}\n\\left|\\pi(x;q,a)-\\frac{\\pi(x)}{\\varphi(q)}\\right|.\n$$\n\n对任意实数 $\\theta<1$ 和 $A>0$，是否都存在常数 $C=C(\\theta,A)>0$，使得每个整数 $x>2$ 都满足下式？\n\n$$\n\\sum_{1\\le q\\le \\lfloor x^\\theta\\rfloor} E(x;q)\n\\le \\frac{Cx}{(\\log x)^A}.\n$$",
+      "title": "Elliott–Halberstam 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-080637-B3C1-ElliottHalberstamConjecture",
+  "review_scope": {
+    "boundary_cases": "θ < 0 时和为空，θ = 0 时模一误差为零。q = 1 的欧拉函数为一，模一的唯一单位类包含所有素数。p = x 若为素数则计入。严格排除 θ = 1。",
+    "correspondence": {
+      "conclusion": "逐模数绝对误差的最大值之和，以 C 乘 x 除以自然对数的 A 次幂为上界。原符号为 ≤。证明正向 Prop 回答肯定，证明其否定须否定整族估计。",
+      "correspondence": "对幂上界下整只明确整数模数截断。正指数范围取 ε = 1−θ，负指数是空和，零指数只剩误差为零的模一。原问由自然数推广到实变量的渐近写法时，取稍大的固定指数并用 x 的下整即可覆盖同一批模数。",
+      "definitions": "Nat.primesLE x 给原式 π(x)。对其自然数元素作显式 ZMod q 转换并与单位 a 比较，计数给 π(x;q,a)。正 q 的单位恰为既约类，有限非空的实值上确界给最大值，Nat.totient q 给 φ(q)。",
+      "hypotheses": "任意实 θ < 1 与实 A > 0 先给定，随后选正实 C，最后对每个自然数 x > 2 验证不等式。所有正整数模数直至下整上界均纳入。文献渐近界可扩大 C 覆盖有限个小整数。",
+      "reviewer": "site-review-ZgyiXbsTTQT1yP-_6b-LkCG4DoNEa9j11_fTLlqPih4",
+      "scope": "这是现代全称幂范围的开放猜想，科目为解析数论，登记为 research-paper、conjecture、open-question。历史论文原文页内位置和逐字措辞仍待核实，书评中的存在性问题、模数接近线性的否定结果及条件性加权结果均各有独立范围。",
+      "source_statement": "清单 1103-018 固定的是 Maynard《Primes in arithmetic progressions to large moduli III: Uniform residue classes》arXiv:2006.08250v1（2020-06-15）第 1 节，印刷第 1 页 (1.1) 加第 2 页将模数范围扩展至所有 q ≤ x^(1−ε) 的段落。第 78 页参考文献 [8] 给出历史出处。两版来源角色均在现稿标明。"
+    },
+    "dependencies": "仅导入 Mathlib。从固定的 Mathlib 素数计数源码与 Formal Conjectures 的 Nat.primeCountingMod 比较计数定义。实现回执的变量隐式绑定由修订 6 的自然数类型注解替换，其他命题正文逐字相同。同版管理数据、冻结文件、Git blob 回读及目标 SHA-256 一致。目标准入仍以对应 PR 和固定提交的 CI 与同次产物为准。",
+    "domains": "x > 2 的整数均可唯一对应自然数，θ、A、C 和误差在实数内。q 为有穷区间内的正自然数，单位类有限且包含单位元。",
+    "nonvacuity": "x = 3、θ = 3/4 时 q = 2 已在和内，误差为一。对任何固定正指数，模数区间随 x 无界增长，常数仍须对所有整数 x 通用。",
+    "preparer": "site-publication-1f7180643f219ca5e8cba140a5951eb5e149fbda",
+    "reviewer": "site-review-ZgyiXbsTTQT1yP-_6b-LkCG4DoNEa9j11_fTLlqPih4",
+    "source_sha256": "e30ce4932bb406272aa37eb659c0b7988cc77346be3fdfbdd43ba5945a74c05f",
+    "target_digest": "4741a5f0477f42c41844de9c73db05c83ab281692aedb608e32ccf0f92cbf06f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter D. T. A. Elliott",
+      "Heini Halberstam"
+    ],
+    "locator": "Modern prime-counting conjecture in Maynard, arXiv:2006.08250v1, section 1, pp. 1–2, equation (1.1) and the paragraph beginning “It is expected that one should be able to extend the range of moduli”. Maynard cites Elliott and Halberstam in reference [8]. The historical citation is Symposia Mathematica IV (1970), pp. 59–72, reviewed in Zbl 0238.10030. The original conjecture's wording and internal page remain unverified.",
+    "path": "README.md",
+    "prior_credit": "Elliott and Halberstam are credited for the historical conjecture, and Maynard states the prime-counting formulation registered here. The Bombieri–Vinogradov theorem supplies the unconditional range below one half. Friedlander and Granville establish an obstruction at a larger modulus range near the linear endpoint. Kandhil, Languasco and Moree obtain the full range of fixed exponents below one for the von Mangoldt formulation under the generalized Riemann hypothesis and their pair-correlation conjecture.",
+    "revision": "1f7180643f219ca5e8cba140a5951eb5e149fbda",
+    "sha256": "e30ce4932bb406272aa37eb659c0b7988cc77346be3fdfbdd43ba5945a74c05f"
+  },
+  "source_digest": "e30ce4932bb406272aa37eb659c0b7988cc77346be3fdfbdd43ba5945a74c05f",
+  "sources": {
+    "README.md": {
+      "sha256": "e30ce4932bb406272aa37eb659c0b7988cc77346be3fdfbdd43ba5945a74c05f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ θ : ℝ, θ < 1 → ∀ A : ℝ, 0 < A →\n  ∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 < x →\n    let primes := Nat.primesLE x\n    (Finset.Icc 1 (Nat.floor (Real.rpow (x : ℝ) θ))).sum\n      (fun q =>\n        iSup (fun a : (ZMod q)ˣ =>\n          abs (((primes.filter (fun p : ℕ => (p : ZMod q) = (a : ZMod q))).card : ℝ) -\n            (primes.card : ℝ) / (Nat.totient q : ℝ)))) ≤\n      C * (x : ℝ) / Real.rpow (Real.log (x : ℝ)) A\n)\n",
+    "state": "preparing",
+    "target_digest": "4741a5f0477f42c41844de9c73db05c83ab281692aedb608e32ccf0f92cbf06f"
+  },
+  "target_id": "proposition"
+}

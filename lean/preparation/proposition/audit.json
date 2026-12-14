@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p = x 且 x 为素数时仍在原集合中。模一的自然数转换落在唯一剩余类，因此筛选后的集合恰等于原集合。",
+      "clause": "prime-counting",
+      "conclusion": "当前筛选先将 p 绑定为 ℕ，再把 p 显式强制转换到 ZMod q 与 a 的底层元素比较，保留了原式要求的同余条件和两个计数。",
+      "definitions": "Nat.primesLE x 的成员恰是 p ≤ x 且 p.Prime。滤去与 a 不同余的 p 后取基数得到分项计数，未筛选的基数得到全部素数计数。",
+      "dependencies": "固定 Mathlib 文件的 mem_primesLE 和 primesLE_card_eq_primeCounting 核对成员与总数。固定 Formal Conjectures 的 Nat.primeCountingMod 用 range (x + 1)、素性和同一个 ZMod 等式。",
+      "hypotheses": "x > 2 的整数域可用自然数等价表示。模数正性来自闭区间的下界，单位型给出 a 与该模数互素的条件。",
+      "nonvacuity": "以 x = 3、q = 2、a 为奇类为例，筛选后的素数只有 3，全部素数则有 2 和 3。这两个基数确有区别。",
+      "quantifiers": "先固定自然数 x 和本项模数 q，随后在该模数的单位 a 内定义计数。筛选变量 p 遍历不超过 x 的自然数素数。",
+      "scope_and_credit": "分项计数与 James Maynard arXiv:2006.08250v1 第 1 页公式 (1.1) 的 π(x;q,a) 一致。冻结版筛选在已提交实现的强制转换前明确了变量的自然数类型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 q = 1 时，唯一剩余类既约，欧拉函数为一，分项计数为总数，因此最大绝对误差恰为零。",
+      "clause": "absolute-error-and-residue-maximum",
+      "conclusion": "每个被加总的 E 项是先计算分项计数与平均主项差值的绝对值，再取最大值。公式和 Lean 均使用未加权的素数计数。",
+      "definitions": "模正整数 q 的单位恰为与 q 互素的剩余类。该单位集有限且有单位元，故实值 iSup 取得最大值。主项是全部素数基数除以 Nat.totient q。",
+      "dependencies": "使用 ZMod q 的单位、Nat.totient 与实数的条件完备次序。有限非空值域保证 iSup 落在实际误差值中。",
+      "hypotheses": "q ≥ 1 保证欧拉函数正，实数除法分母有数学意义。q 不必为素数。两个计数都在作实数减法前转换。",
+      "nonvacuity": "当 q = 2 且 x ≥ 3 时，唯一既约类少计素数 2，欧拉函数仍为一，所以 E(x;2) 恰为一。",
+      "quantifiers": "iSup 位于外层模数函数内部。每个固定正模数都有完整的既约剩余类集合，每个模数可以选择各自误差最大的类。",
+      "scope_and_credit": "Maynard 的 (1.1) 把既约类的上确界置于模数和内。其同版 (1.2) 要求平滑模数且把共同剩余类的上确界放在外面，给出另一种估计。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "θ = 1 被严格排除，A = 0 也在要求范围之外。负指数与零指数留下空和或零项，由原估计自动满足。",
+      "clause": "quantifier-order",
+      "conclusion": "闭合的正向命题断言每组合法参数都有统一上界常数。否证它在经典逻辑下要找到一组合法的 θ、A，使每个正 C 都有一个 x > 2 令左侧严格超过右侧。",
+      "definitions": "用显式正实常数将渐近记号展开。取 θ = 1−ε 即得 Maynard 第 2 页的幂指数，允许常数依赖固定的 ε 与 A。",
+      "dependencies": "这一部分只依赖 Lean 的实数与自然数、量词、严格不等式和合取。固定上游声明以参数写出相同的量词顺序。",
+      "hypotheses": "唯一外层实数条件是 θ < 1 与 A > 0。取值需覆盖全部固定指数与全部正节省次数，无 GRH 或成对相关的前提。",
+      "nonvacuity": "θ 可取任意接近一的固定值且 A 可任意大。固定一组参数后，常数无法随无界变化的 x 逐次放大。",
+      "quantifiers": "先全称量化实数 θ 与 A 并施加各自条件。其后才选正实数 C，同一个 C 要控制随后量化的全部 x。",
+      "scope_and_credit": "Maynard 第 2 页要求把 (1.1) 扩展到所有模数 q ≤ x^(1−ε)。Selberg 第 63 页转述的历史问题只询问是否存在一个超过半的指数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 θ < 0 时，x^θ 在零与一之间，闭区间为空。当 θ = 0 时，闭区间只含 q = 1，且该项为零。",
+      "clause": "modulus-sum",
+      "conclusion": "外层无权有限和与 Maynard 的全模数求和一致，原式 q≤x^θ 换成整数闭区间只把上界写得更明确。",
+      "definitions": "Real.rpow 在 x > 2 的正实底数上解释实指数。Nat.floor 将正实上界下整，Finset.Icc 包含合法的两端。",
+      "dependencies": "自然数下整、闭区间有限集和有限求和均来自 Mathlib。绝对值的有限最大值非负，故放宽模数上界可用于渐近式的比较。",
+      "hypotheses": "q 范围由整数量化和幂上界决定，没有额外的平滑性、因子分解、模数权重或固定共同剩余类假设。",
+      "nonvacuity": "若 θ > 0，幂上界随 x 增大，最终包含任意给定的正模数。θ = 3/4、x = 3 已使区间包含 q = 2。",
+      "quantifiers": "外层和恰好遍历从一到幂上界下整的每个整数 q。内层单位型引用本项 q，因而各模数的剩余类选择彼此独立。",
+      "scope_and_credit": "Bombieri–Vinogradov 给 x^(1/2) 除以对数幂的截断，因而涵盖每个固定 θ < 1/2。Friedlander 与 Granville 的 x 除以固定对数幂最终大于任何固定 θ < 1 的本题截断。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "文献渐近估计可以通过增大常数覆盖有限个 3 ≤ x < x₀。反向从整数到大的实 x 时可用 n = ⌊x⌋，保持计数并在正指数时取 θ′ 略大于 θ 以容纳所有模数。",
+      "clause": "complete-bound",
+      "conclusion": "目标是非严格的上界。证明 wishpool_target_prop 给出整族估计，证明其否定需对固定合法参数使所有候选常数失效。",
+      "definitions": "Real.log 是自然对数，在 x ≥ 3 时为正。Real.rpow 将它提升到任意实数 A > 0 次幂，分子是 C 乘以实数化的 x。",
+      "dependencies": "实幂、自然对数及实数比较由 Mathlib 提供。源码只定义封闭 Prop。站内目标准入由本修订对应的正式 CI 和同运行回执确认。",
+      "hypotheses": "正数底与正分母来自 x > 2，有限模数集保证小 x 的左侧都是有限实数。所有条件均已在冻结题面的题问和假设中写出。",
+      "nonvacuity": "单个 x 的大误差可由常数吸收。已有 θ = 1 的异常不触及假设，但本题要求在所有合法指数保持任意对数节省。",
+      "quantifiers": "不等式在固定 θ、A 及其正 C 后，对每个 x > 2 成立。左侧根据该 x 重新生成有限模数和，右侧沿用同一 C。",
+      "scope_and_credit": "Kandhil、Languasco、Moree 的期刊版第 9 页推论 5 给出 von Mangoldt 加权的条件估计，采用 GRH 和该文猜想 2。该书面结果应按其假设与权重归功。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "逐字核对了中文的下整、模一与自然对数。模一的唯一单位把原误差评估为零，严格阈值还允许 x = 3。",
+      "clause": "chinese-boundary-and-parameters",
+      "conclusion": "中文询问的正向全称不等式与英文以及冻结的整个 Prop 对应。否定同一 Prop 即回答该中文问题的否定方向。",
+      "definitions": "中文显示的两个公式与英文逐字相同。第一个公式使用两个普通素数计数与欧拉函数，第二个公式用自然对数、幂和下整。",
+      "dependencies": "解码 admin.response 后同冻结题面和假设逐字段比较。指定 KaTeX 0.19.1 严格渲染每语种题面十五处行内、两处展示以及假设五处行内公式。",
+      "hypotheses": "中文假设保留 θ < 1、A > 0 与正模数下界。题面和目标都用无条件的原始设定，模一作为合法边界保留。",
+      "nonvacuity": "每个固定正指数都保留无界的 x 家族，其模数截断也随 x 无界增长。q = 2 的正误差实例表明左侧可取严格正值。",
+      "quantifiers": "中文题面先给定两个实指数，再取正实常数，最后遍历所有整数 x > 2。中文假设确认每个 q 独立取极值。",
+      "scope_and_credit": "中文译文用 Elliott 与 Halberstam 的通行猜想名称，并在来源中指定 Maynard arXiv 第 1 版的公式和段落，历史卷页和现代数学表达各有明确的原件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e23eeb016d444520615cfb8327bb190bf0941f185b0e597e810e1a522787d576",
+  "repository": "lean4human/L4H-20261214-080637-B3C1-ElliottHalberstamConjecture",
+  "reviewer_operation": "site-review-ZgyiXbsTTQT1yP-_6b-LkCG4DoNEa9j11_fTLlqPih4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "清单 1103-018 的固定锚点为 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 FormalConjectures/Wikipedia/ElliottHalberstamConjecture.lean 第 35–54 行，Git blob 为 cc312ba4d08e3650c529f1e90eeea19406639cff。实际主声明 ElliottHalberstamConjecture.elliott_halberstam 的证明体为 sorry。Apache-2.0 见该文件版权头。第 56–76 行两个相关声明也是占位，分别写的是半指数以下的已知定理与严格一的端点变体。它们只为数学范围提供线索。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/ElliottHalberstamConjecture.lean#L35-L54\n\n逐式读过 Maynard 固定 PDF 的印刷第 1–2 页。公式 (1.1) 是 π(x;q,a) 减 π(x)/φ(q) 的绝对误差，对每个 q 的全部既约类分别取上确界，再对模数求和。第 2 页明确提出把 (1.1) 延至全部 q≤x^(1−ε)，保留任意 A 的对数节省，第 78 页 [8] 追溯历史出处。对正 θ 取 ε=1−θ。自然数上界下整不改变模数集。渐近界用增大同一个常数补齐有限个小整数。若从整数估计推回实 x，对于固定 0<θ<1，取 θ<θ′<1 和 n=⌊x⌋，则大 x 时 x^θ≤n^θ′，两个素数计数在 x 与 n 相同，误差非负且右端同阶。负指数和零指数分别给空和与模一零误差。Maynard 本版定理 1.1–1.3 依赖模数因子、剩余类限制、较弱误差或素数示性函数的下逼近，未给完整无条件范围。 https://arxiv.org/pdf/2006.08250v1#page=2\n\n历史引文的作者、1970 年出版和第 59–72 页均可由 Zbl 0238.10030、第 IV 卷书目、Maynard [8] 及伊利诺伊大学档案馆 RS 15/14/45 查找指南第 3 页互证。1968 和 1969 对应卷收会议时间，首次提出年份待核。Selberg 书评第 63 页公式 I 用 li(x)/φ(q) 为主项，将每模数的最大平方误差乘 φ(q)，并询问是否存在一个 1/2<α≤1 使截断 X≤x^α/(log x)^B 有效，B 可随 A 选取。它还转述了关于其他数列的问题，第 64 页接续条件性应用。主项和范数可借助素数定理余项、Cauchy–Schwarz 和 Brun–Titchmarsh 在固定次线性幂的框架中比较，但存在一个指数的量词不能恢复本题的全部指数。第 IV 卷公开元数据标记受限，档案目录只定位藏件。原文句子、原文公式页码、原文各子问及近线性猜测的原始措辞仍待第 59–72 页正文核准。准入按清单所指的可核现代原问判断。 https://zbmath.org/0238.10030 https://zbmath.org/scans/238/063.gif https://zbmath.org/scans/238/064.gif https://files.archon.library.illinois.edu/uasfa/1514045.pdf#page=3\n\n管理回读中的 Maynard 引文定位及 open-as-of 日期 2020-06-15 符合 v1。Kandhil、Languasco、Moree 的期刊正式版卷 394 第 43 篇，2026-02-13 发表，#FPar9 指向第 9 页猜想 4，保持 open-as-of 角色。同页推论 5 在 GRH 和其猜想 2 下，对 q≤x^(1−4ε) 的 von Mangoldt 加权误差给出 x^(1−ε) 上界。每个固定 θ<1 可取足够小的正 ε，使该幂范围包含本题截断，幂节省也强于任意固定对数节省。加权式以 ψ(x;q,a) 对应 x/φ(q)，普通素数计数式以 π(x;q,a) 对应 π(x)/φ(q)。在所有固定次线性幂的范围内，两种表述的衔接要控制素数幂贡献，利用素数定理替换总体主项，并作部分求和。上述两个假设在这一转换中仍然保留。期刊网页明列 CC BY 4.0。 https://link.springer.com/article/10.1007/s00208-026-03383-y#FPar9 https://link.springer.com/article/10.1007/s00208-026-03383-y#FPar10\n\nFriedlander 与 Granville 1989 年 Annals 129(2) 第 363–382 页公开摘要给任意固定 N>0、任意大的 a 和 x、截断 q<x/(log x)^N、且与 a 互素的模数上 von Mangoldt 绝对误差的线性量级下界。同作者 1992 年 Compositio 81 第 22 页 (2.3) 以未加权的 π 计数在 Q<q≤2Q 和互素条件下重述近线性障碍，其中 Q=x/(log x)^N，右边是所列模数上的预期主项和。两个定位正确，且近线性截断最终大于任意固定 θ<1 的幂。Bombieri–Vinogradov 的半幂除对数幂截断蕴含每个固定 θ<1/2 的估计。适用的引文均作为出处、开放状态或背景，所核原件中未见覆盖完整冻结目标的无条件证明、否证或可引用 Lean 解答。当前 open-question、conjecture、research-paper、解析数论和经典名题标记有据。 https://annals.math.princeton.edu/1989/129-2/p04 https://www.numdam.org/item/CM_1992__81_1_19_0.pdf#page=5\n\n编号、修订 6 及源提交 1f7180643f219ca5e8cba140a5951eb5e149fbda 对齐。Target.lean 实算 SHA-256 为 4741a5f0477f42c41844de9c73db05c83ab281692aedb608e32ccf0f92cbf06f，管理拓展正文和同提交的 Git blob 回读吻合。实现回执正文的 fun p => (p : ZMod q) = (a : ZMod q) 改为 fun p : ℕ => (p : ZMod q) = (a : ZMod q)，其余命题正文逐字一致。显式类型修订对应简报所述的筛选输入类型诊断，Lean elaboration 与官网准入须查正式 CI，管理回读在 awaiting_target。指定 KaTeX 0.19.1 严格渲染中英文各十五处题面行内公式、两处展示公式和五处假设行内公式，合计四十四处。中英文公式按字段多重集相同，逐式复核同余、严格参数界、减法和绝对值、内层最大、外层求和、幂上界下整与对数幂。两种语言的题名、题面、假设及来源在管理回读与冻结稿间逐字段一致。",
+  "source_digest": "e30ce4932bb406272aa37eb659c0b7988cc77346be3fdfbdd43ba5945a74c05f",
+  "target_id": "proposition"
+}
