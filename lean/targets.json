@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "64018f15cd4c64a819f0304eebb74530ac722c5842b234c3e5670c64db579601",
       "source": {
-        "revision": "9105336b980ae7bcf8031236e70105c3ebe34292",
+        "revision": "902f79c7c11796ed8213c2e7241b5c3dadb4c9f3",
         "path": "README.md",
-        "sha256": "aad39e66a13842d02c6ed8aeb0ebf52ece24008467c3dc27163d2673ec9b0174",
+        "sha256": "afbd1a3f4aea190bc1625725c044438af8d14fffe974888588f30c6ed76c5740",
         "authors": [
           "Peter D. T. A. Elliott",
           "Heini Halberstam"
