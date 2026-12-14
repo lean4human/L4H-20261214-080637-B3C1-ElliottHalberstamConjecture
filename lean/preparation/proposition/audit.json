@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "x 本身为素数时计入；例如 x=3 时总体计数为二。模一时所有素数都落入唯一类，两种计数相等。",
+      "clause": "inclusive-prime-counts",
+      "conclusion": "两个基数经强制转换进入实数减法和除法，逐项得到原式的绝对误差。中文也同时要求素数、包含上界和正确的同余类。",
+      "definitions": "Nat.primesLE x 恰取 p.Prime 且 p≤x 的自然数 p。比较两个 ZMod q 元素恰表示模 q 同余。筛选前后的基数分别给出 π(x) 和 π(x;q,a)。",
+      "dependencies": "固定 Mathlib PrimeCounting 文件的 mem_primesLE 给出 p≤x 且 p.Prime。固定 Formal Conjectures 的 Nat.primeCountingMod 同样筛选 range(x+1)。",
+      "hypotheses": "整数 x>2 等价于自然数 x>2。q 来自下界为一的求和区间。a 的互素条件已编码在单位类型中，q≥1 保证 φ(q)>0。",
+      "nonvacuity": "例如 x=4、模二的单位类一只计入素数三，总体还计入素数二。φ(2)=1，因此该模数的绝对误差为一。",
+      "quantifiers": "在先定参数和常数之后，每个自然数 x>2 都生成自己的素数有限集。对各个 q 和该 q 的单位类 a 各计算一次筛选基数。",
+      "scope_and_credit": "Maynard 第 1 页公式 (1.1) 使用不加权的 π(x;q,a) 和总体 π(x)。Selberg 书评式 I 使用 li(x) 作主项，Kandhil 等第 9 页用 Λ 加权。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q=1 时零环的单位类型只有一个元素。q>1 时任一代表元加上 q 的倍数保留互素性和所计素数。",
+      "clause": "reduced-class-maximum",
+      "conclusion": "先取两个计数的实数差的绝对值，再取该 q 上的最大值。双语公式的既约类条件均位于同一个最大值的下标。",
+      "definitions": "正模数下 ZMod q 的可逆元精确对应与 q 互素的剩余类。该类型有限且含单位元，其实值误差的上确界等于最大值。",
+      "dependencies": "实数的 iSup 用于非空有限值集，Nat.totient 给出分母。ZMod 的自然数强制转换把筛选条件解释为剩余类相等。",
+      "hypotheses": "求和只访问 q≥1，故模环有限且 φ(q) 非零。单位要求只施加于剩余类，素数集合仍按题面的总体计数定义。",
+      "nonvacuity": "每个正模数都有单位元，绝对误差上确界有取值对象。复合模数也有同样的定义，例如模八有四个单位类。",
+      "quantifiers": "iSup 位于绑定 q 的函数内部，单位类型随 q 变化。各模数可以独立选取达到最大误差的既约剩余类。",
+      "scope_and_credit": "Maynard 强调公式 (1.1) 对各模数各自的剩余类统一。其第 2 页 (1.2) 将一个整数 a 的上确界放在求和外，并另限光滑模数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对每个固定参数，Maynard 渐近界可通过增大同一个 C 覆盖有限个小整数 x。θ≤0 时左侧恒为零，θ=1 已排除。",
+      "clause": "parameter-uniformity",
+      "conclusion": "P 是所问统一上界的肯定命题。¬P 等价于存在合格的 θ 和 A，使每个 C>0 都有某个整数 x>2 让左侧严格超过右侧。",
+      "definitions": "蕴含把 θ<1 和 0<A 设为相应参数的适用条件。合取要求存在的 C 同时严格为正并满足全体 x 的估计。",
+      "dependencies": "有限 x 的常数调整依靠 log(x)>0 及有限误差。反向扩到实数 x 时可取 θ<θ′<1，充分大时 x^θ≤floor(x)^θ′，两处素数计数一致且右端尺度可比。",
+      "hypotheses": "θ 的严格上界是一，A 的严格下界是零。题面和 Lean 均允许 θ≤0，排除 x≤2，也没有 GRH 或成对相关假设。",
+      "nonvacuity": "例如 θ=3/4、A=2 在量词范围内且能纳入模二。单个有限 x 的不等式失败只排除特定 C，不能消去其存在量词。",
+      "quantifiers": "先全称量化 θ 与 A，继而存在正实数 C，最后全称量化满足 x>2 的自然数 x。C 可随 θ、A 改变，并对 x、q、a 统一。",
+      "scope_and_credit": "Maynard 用各固定 ε>0 的指数 1−ε；取 ε=1−θ。书评第 63 页第二问量化为存在一个 1/2<α≤1，并保留依赖 A 的对数截断。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "θ<0 时实数幂严格在零与一之间，区间为空。θ=0 时上界为一，仅有误差为零的模一项。上界为正整数时纳入该端点。",
+      "clause": "all-moduli-cutoff",
+      "conclusion": "外层是全部模数误差之和，中文同样明确遍历全部整数模数。截断上界之内的素数模数和复合模数均参加求和。",
+      "definitions": "Nat.floor 把正实数幂 x^θ 变为下整的自然数，Finset.Icc 保留两端。因此 q≤x^θ 与 q≤floor(x^θ) 对整数 q 等价。",
+      "dependencies": "Nat.floor 和 Finset.Icc 的自然数闭区间规则落实边界。非负求和项使任何已证较大模数区间的上界可限制到较小区间。",
+      "hypotheses": "x≥3 保证幂底为正，Real.rpow 表示题面的实指数幂。题面只要求 q 为正整数，未对模数的素因子或分解另加限制。",
+      "nonvacuity": "取 θ=3/4、x=16，下整上界为八，范围包含模二和模八。固定正指数时区间随 x 增大而变长。",
+      "quantifiers": "对任意已固定的 x 和 θ，求和覆盖闭区间内的每个自然数 q 一次。类变量 a 只进入该模数的求和项。",
+      "scope_and_credit": "Maynard 第 2 页明确说 all q。第 3 页起的定理限制模数可分解性或剩余类，并有弱误差或下界版本，覆盖范围各有其条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许左侧等于右侧，也允许左侧为零。若需否证，所选 θ 必须严格小于一，严格超界须能对每个正 C 给出。",
+      "clause": "absolute-logarithmic-bound",
+      "conclusion": "Lean 的 ≤ 固定问题的肯定方向，两种语言的显示公式均保留相同的不等号和分母指数。否证方向是对整条闭合命题取否定。",
+      "definitions": "左侧是逐模数的实值绝对误差最大值的有限和。右侧先取自然对数，再作指数 A 的实幂，作为 C 乘 x 的分母。",
+      "dependencies": "固定目标只导入 Mathlib。表达式使用实数 abs、≤、乘除、Real.log 与 Real.rpow，将渐近记法以统一常数展开。",
+      "hypotheses": "自然对数的输入 x≥3，故底数 log(x)>0，实幂亦为正。正实数 C 和 A 的要求与两种语言原句相同。",
+      "nonvacuity": "随着 x 变大，可任取 A 的节省是实质要求。即使已证较小 θ 的所有 A，也仍有更大的固定 θ 需要同类上界。",
+      "quantifiers": "对于选定的统一 C，界同时适用于每个 x>2。每个 A>0 的界都属于目标，较小的单个对数节省不足以给出全族结论。",
+      "scope_and_credit": "Friedlander–Granville I 的 Λ 加权下界在 x/(log x)^N 近线性尺度。第三篇第 22 页 (2.3) 给无权回顾。对任意固定 θ<1、N>0，这些尺度最终大于 x^θ。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "θ<0 时连模一也不在区间里。θ=0 时只有模一项，允许任意正 C。x=2 位于严格下界之外。",
+      "clause": "modulus-one-and-log",
+      "conclusion": "模一项的筛选保留所有素数，故其绝对误差恒为零。公式右侧仍为正，能覆盖空和或只含模一的和。",
+      "definitions": "模一中所有余数相同，唯一元素是单位且欧拉函数值为一。Real.log 采用自然对数，和中文假设的最后一句对应。",
+      "dependencies": "ZMod 1 的单元素环及单位类型、Nat.totient 1=1、Nat.primesLE 和 Real.log 的含义足以解释所述边界。",
+      "hypotheses": "q=1 时同样满足正模数的前提。由于 x≥3，自然对数位于正实数内，避免实幂的特殊底数情形。",
+      "nonvacuity": "对固定的较大正指数，其他模数给出非零误差。模一和空区间只说明 θ≤0 的附带情形，无碍主问。",
+      "quantifiers": "每个被纳入的 q 分别量化其单位类。q=1 的唯一类随同一般公式处理，log(x) 对同一个 x 的所有模数共用。",
+      "scope_and_credit": "Formal Conjectures 固定稿第 41–54 行同样使用单位类型和到下整的闭区间，并以 sorry 标出未填证明的猜想声明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48ba9a3ea288f432c0aac103a893518fad4dd70be67287eb1ebefe59668032e5",
+  "repository": "lean4human/L4H-20261214-080637-B3C1-ElliottHalberstamConjecture",
+  "reviewer_operation": "site-review-4IIRVrfrPM1bTmFbeJahALSGQEtN7QkK8nZ7QQ-zc0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "准入所覆盖的是清单 1103-018 明定的现代全称问题。Maynard 第 1 节印刷第 1 页式 (1.1) 给出绝对误差先按既约类取上确界再逐模数求和，主项为 π(x)/φ(q)。第 2 页以“It is expected that one should be able to extend the range of moduli”起首的一段要求所有 q≤x^(1−ε)，并引 [8]。固定 θ 后取 ε=1−θ，渐近界的常数可调大以覆盖有限的小整数；从整数反推实 x 时，可在 θ 与一之间取更大的固定 θ′，用足够大 x 时 x^θ≤floor(x)^θ′ 及素数计数随 x 取下整而恒等。θ≤0 两支由空和与模一直接覆盖。https://arxiv.org/pdf/2006.08250v1#page=2\n\n历史归功由 Maynard 同版 [8]、Zbl 0238.10030、1970 年第 IV 卷资料和伊利诺伊大学档案馆查找指南第 3 页的 Publications, 1970s 项互证。Selberg 书评第 63–64 页的式 I 按 φ(q) 给最大误差的平方加权，以 li(x)/φ(q) 为主项，并问是否有一个 1/2<α≤1 适用于 x^α/(log x)^B。在固定 α<1 的范围内，素数定理允许换主项，Brun–Titchmarsh 将 φ(q) 乘单项绝对误差控制在 Oα(x/log x)，故带权平方和可由最大误差的和控制。反向用 Cauchy–Schwarz，只损失一个可由任意对数幂节省吸收的对数因子。指数存在问只要求一个 α，单个 α 的估计可推出严格低于该指数的现代范围。1970 年第 59–72 页全文缺失，故原文措辞、猜想内页、首次提出年份和其他子问保持待核。https://zbmath.org/0238.10030 https://files.archon.library.illinois.edu/uasfa/1514045.pdf#page=3\n\nMaynard 第 3 页起的定理覆盖受分解约束的模数及各自误差条件。Friedlander–Granville 1989 年 I 的期刊摘要给固定 N>0 在 q<x/(log x)^N 的 Λ 加权下界。1992 年 III 的第 22 页式 (2.3) 用未加权的 π 重述早期障碍，在 Q<q≤2Q、Q=x/(log x)^N 且 (q,a)=1 上给相对于同一互素范围内预期计数和的下界，a 可随 x 变动。对每个固定 θ<1，x^θ=o(x/(log x)^N)，故这些障碍无法否证该 θ 的上界。https://annals.math.princeton.edu/1989/129-2/p04 https://www.numdam.org/item/CM_1992__81_1_19_0.pdf#page=5\n\nKandhil、Languasco、Moree 的 2026 年正式刊版于 2 月 13 日上线，第 9 页猜想 4 的网页锚点为 FPar9。同页定理 4 和推论 5 须用 GRH 及其猜想 2。推论 5 在 q≤x^(1−4ε) 给 O(x^(1−ε)) 的 Λ 加权误差和。每个固定 θ<1 可选足够小的正 ε，使其覆盖目标幂区间并强于任意固定对数节省。迁移到计数形式需要去掉素数幂、部分求和和用素数定理换总体主项，附加条件仍在。该文为 CC BY 4.0。https://link.springer.com/article/10.1007/s00208-026-03383-y#FPar9\n\n列明的固定资料未给出原题完整范围内的无条件证明或否证。固定 Formal Conjectures 主声明及邻近的两项变体均使用 sorry，主声明只是可比对的形式化陈述。SHA-256 核对命中修订 3 的冻结目标。其源码定义正向估计的闭合 Prop，本轮做了源码核读与双语渲染。站内准入需独立的固定目标 elaboration 与准入回执，proved 或 disproved 还需对应方向的正式证明回执。当前引文、分类及冻结字段可用于本版来源准入。",
+  "source_digest": "afbd1a3f4aea190bc1625725c044438af8d14fffe974888588f30c6ed76c5740",
+  "target_id": "proposition"
+}
